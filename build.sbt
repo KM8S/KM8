@@ -6,7 +6,7 @@ val base_image_version = sys.env.get("BASE_IMAGE_VERSION").getOrElse("8-jre")
 lazy val ProjectName = "kafkamate"
 lazy val ProjectOrganization = "csofronia"
 lazy val ProjectVersion = "0.2.0"
-lazy val ProjectScalaVersion = "2.13.10"
+lazy val ProjectScalaVersion = "2.13.13"
 
 // make sure to align zio versions with scalajs versions from plugins.sbt
 lazy val zioVersion = "1.0.18"
@@ -14,6 +14,7 @@ lazy val zioKafkaVersion = "0.17.8"
 lazy val kafkaVersion = "3.1.0"
 lazy val grpcVersion = "1.38.1"
 lazy val slinkyVersion = "0.6.8"
+lazy val circeVersion = "0.14.1"
 
 lazy val kafkamate = project
   .in(file("."))
@@ -227,12 +228,11 @@ lazy val sharedSettings = Seq(
   libraryDependencies ++= Seq(
     "dev.zio"  %%% "zio"           % zioVersion,
     "dev.zio"  %%% "zio-macros"    % zioVersion,
-    "io.circe" %%% "circe-generic" % "0.14.1",
+    "io.circe" %%% "circe-generic" % circeVersion,
     "dev.zio"  %%% "zio-test"      % zioVersion % Test,
     "dev.zio"  %%% "zio-test-sbt"  % zioVersion % Test
   ),
   testFrameworks ++= Seq(new TestFramework("zio.test.sbt.ZTestFramework")),
-  Global / scalafixDependencies += "com.github.liancheng" %% "organize-imports" % "0.6.0",
   semanticdbEnabled := true,
   semanticdbVersion := scalafixSemanticdb.revision
 ) ++ addCommandAlias("fmt", "all scalafmtSbt scalafmtAll test:scalafmt;scalafixAll")
